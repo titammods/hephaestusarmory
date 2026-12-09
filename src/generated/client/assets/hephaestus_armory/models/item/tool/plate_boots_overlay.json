@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "particle": "hephaestus_armory:item/armor/plate_boots_plating"
+  }
+}

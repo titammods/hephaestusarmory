@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "hephaestus_armory:item/tool/plate_boots_overlay",
+    "model": {
+      "type": "hephaestus_tools:tool_modifiers"
+    }
+  }
+}
