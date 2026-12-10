@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gems/supremium"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:supremium",
+  "helmet": {
+    "durability": 341,
+    "armor": 3.0,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 496,
+    "armor": 8.0,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 465,
+    "armor": 6.5,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 403,
+    "armor": 2.5,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

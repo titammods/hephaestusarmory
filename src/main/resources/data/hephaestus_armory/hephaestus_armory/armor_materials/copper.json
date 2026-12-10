@@ -1,0 +1,27 @@
+{
+  "material": "hephaestus_tools:copper",
+  "helmet": {
+    "durability": 154,
+    "armor": 2.0,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:blast_guard"
+  },
+  "chestplate": {
+    "durability": 224,
+    "armor": 5.5,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:blast_guard"
+  },
+  "leggings": {
+    "durability": 210,
+    "armor": 4.5,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:blast_guard"
+  },
+  "boots": {
+    "durability": 182,
+    "armor": 2.0,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:blast_guard"
+  }
+}

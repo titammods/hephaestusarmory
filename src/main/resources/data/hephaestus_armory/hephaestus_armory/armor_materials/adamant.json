@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oritech"
+    }
+  ],
+  "material": "hephaestus_tools:adamant",
+  "helmet": {
+    "durability": 341,
+    "armor": 3.0,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 496,
+    "armor": 8.0,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 465,
+    "armor": 6.5,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 403,
+    "armor": 2.5,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

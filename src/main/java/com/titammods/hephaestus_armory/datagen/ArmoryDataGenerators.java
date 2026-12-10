@@ -1,7 +1,10 @@
 package com.titammods.hephaestus_armory.datagen;
 
 import com.titammods.hephaestus_armory.HephaestusArmory;
+import com.titammods.hephaestus_armory.trait.BuiltInArmorTraits;
 import com.titammods.hephaestus_tools.datagen.PartCastingMeltingProvider;
+import com.titammods.hephaestus_tools.materials.trait.TraitDefinition;
+import com.titammods.titamlib.datagen.CodecProvider;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
@@ -28,6 +31,8 @@ public class ArmoryDataGenerators {
 
     private static void onServerData(GatherDataEvent.Server event) {
         event.createProvider(ArmoryRecipeProvider::new);
+        event.createProvider(output -> new CodecProvider<>(output, "Hephaestus Armory - Traits",
+                "hephaestus_tools/traits", TraitDefinition.CODEC, BuiltInArmorTraits::definitions));
         event.createProvider(output -> new PartCastingMeltingProvider(output, HephaestusArmory.MOD_ID,
                 "Hephaestus Armory - Plating Casting & Melting", PLATINGS));
     }

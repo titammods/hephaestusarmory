@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tough_alloy"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:tough_alloy",
+  "helmet": {
+    "durability": 308,
+    "armor": 3.0,
+    "toughness": 2.0,
+    "enchantability": 10,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 448,
+    "armor": 8.0,
+    "toughness": 2.0,
+    "enchantability": 10,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 420,
+    "armor": 6.5,
+    "toughness": 2.0,
+    "enchantability": 10,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 364,
+    "armor": 2.5,
+    "toughness": 2.0,
+    "enchantability": 10,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

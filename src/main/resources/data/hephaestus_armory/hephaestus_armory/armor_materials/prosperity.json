@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ],
+  "material": "hephaestus_tools:prosperity",
+  "helmet": {
+    "durability": 132,
+    "armor": 2.0,
+    "enchantability": 18
+  },
+  "chestplate": {
+    "durability": 192,
+    "armor": 5.5,
+    "enchantability": 18
+  },
+  "leggings": {
+    "durability": 180,
+    "armor": 4.5,
+    "enchantability": 18
+  },
+  "boots": {
+    "durability": 156,
+    "armor": 2.0,
+    "enchantability": 18
+  }
+}

@@ -2,6 +2,8 @@ package com.titammods.hephaestus_armory;
 
 import com.titammods.hephaestus_armory.armor.ArmorIntegration;
 import com.titammods.hephaestus_armory.datagen.ArmoryDataGenerators;
+import com.titammods.hephaestus_armory.effect.ArmoryEffects;
+import com.titammods.hephaestus_armory.material.ArmorMaterials;
 import com.titammods.hephaestus_armory.registry.ArmoryItems;
 import com.titammods.hephaestus_tools.api.HephaestusToolsApi;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +16,8 @@ public class HephaestusArmory {
 
     public HephaestusArmory(IEventBus modBus) {
         ArmoryItems.ITEMS.register(modBus);
+        ArmoryEffects.register(modBus);
+        ArmorMaterials.register(modBus);
         ArmoryDataGenerators.register(modBus);
         HephaestusToolsApi.register(new ArmorIntegration());
     }

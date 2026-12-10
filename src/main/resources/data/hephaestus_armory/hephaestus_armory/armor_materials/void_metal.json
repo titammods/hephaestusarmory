@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/void_metal"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:void_metal",
+  "helmet": {
+    "durability": 374,
+    "armor": 3.0,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 12
+  },
+  "chestplate": {
+    "durability": 544,
+    "armor": 8.0,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 12
+  },
+  "leggings": {
+    "durability": 510,
+    "armor": 6.5,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 12
+  },
+  "boots": {
+    "durability": 442,
+    "armor": 2.5,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 12
+  }
+}

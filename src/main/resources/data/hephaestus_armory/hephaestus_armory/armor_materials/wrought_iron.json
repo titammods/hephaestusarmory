@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/wrought_iron"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:wrought_iron",
+  "helmet": {
+    "durability": 176,
+    "armor": 2.0,
+    "toughness": 0.2,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 256,
+    "armor": 6.0,
+    "toughness": 0.2,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 240,
+    "armor": 5.0,
+    "toughness": 0.2,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 208,
+    "armor": 2.0,
+    "toughness": 0.2,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

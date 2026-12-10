@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gems/fluix"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:fluix",
+  "helmet": {
+    "durability": 242,
+    "armor": 2.5,
+    "toughness": 1.5,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:charged"
+  },
+  "chestplate": {
+    "durability": 352,
+    "armor": 7.5,
+    "toughness": 1.5,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:charged"
+  },
+  "leggings": {
+    "durability": 330,
+    "armor": 6.0,
+    "toughness": 1.5,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:charged"
+  },
+  "boots": {
+    "durability": 286,
+    "armor": 2.5,
+    "toughness": 1.5,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:charged"
+  }
+}

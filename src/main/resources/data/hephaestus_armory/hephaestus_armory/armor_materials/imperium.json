@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ],
+  "material": "hephaestus_tools:imperium",
+  "helmet": {
+    "durability": 286,
+    "armor": 2.5,
+    "toughness": 1.7,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 416,
+    "armor": 7.5,
+    "toughness": 1.7,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 390,
+    "armor": 6.5,
+    "toughness": 1.7,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 338,
+    "armor": 2.5,
+    "toughness": 1.7,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

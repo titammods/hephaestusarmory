@@ -1,9 +1,8 @@
 package com.titammods.hephaestus_armory.armor;
 
-import com.titammods.hephaestus_tools.materials.ArmorStats;
-import com.titammods.hephaestus_tools.materials.Material;
+import com.titammods.hephaestus_armory.material.ArmorMaterials;
+import com.titammods.hephaestus_armory.material.ArmorStats;
 import com.titammods.hephaestus_tools.materials.MaterialId;
-import com.titammods.hephaestus_tools.materials.MaterialManager;
 import com.titammods.hephaestus_tools.materials.trait.ToolTraits.TraitInstance;
 import com.titammods.hephaestus_tools.materials.trait.TraitEntry;
 import com.titammods.hephaestus_tools.materials.trait.TraitManager;
@@ -33,11 +32,7 @@ public class ArmorBuildHandler {
 
     public static List<ArmorStats> partStats(List<MaterialId> materials, ArmorType type) {
         List<ArmorStats> out = new ArrayList<>();
-        MaterialManager mm = MaterialManager.getInstance();
-        for (MaterialId id : materials) {
-            Material material = id == null ? null : mm.getMaterial(id);
-            if (material != null) material.armorStats(type).ifPresent(out::add);
-        }
+        for (MaterialId id : materials) ArmorMaterials.stats(id, type).ifPresent(out::add);
         return out;
     }
 

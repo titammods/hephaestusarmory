@@ -1,0 +1,35 @@
+{
+  "material": "hephaestus_tools:netherite",
+  "helmet": {
+    "durability": 407,
+    "armor": 3.0,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 15,
+    "trait": "hephaestus_armory:fireproof"
+  },
+  "chestplate": {
+    "durability": 592,
+    "armor": 8.0,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 15,
+    "trait": "hephaestus_armory:fireproof"
+  },
+  "leggings": {
+    "durability": 555,
+    "armor": 6.5,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 15,
+    "trait": "hephaestus_armory:fireproof"
+  },
+  "boots": {
+    "durability": 481,
+    "armor": 2.5,
+    "toughness": 3.0,
+    "knockback_resistance": 0.1,
+    "enchantability": 15,
+    "trait": "hephaestus_armory:fireproof"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ftbmaterials"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "colossal_reactors"
+        }
+      ]
+    }
+  ],
+  "material": "hephaestus_tools:chromium",
+  "helmet": {
+    "durability": 264,
+    "armor": 2.5,
+    "toughness": 1.5,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 384,
+    "armor": 7.5,
+    "toughness": 1.5,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 360,
+    "armor": 6.0,
+    "toughness": 1.5,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 312,
+    "armor": 2.5,
+    "toughness": 1.5,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

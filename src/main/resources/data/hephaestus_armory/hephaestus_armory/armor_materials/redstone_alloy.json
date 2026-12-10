@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "enderio"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "energizedpower"
+        }
+      ]
+    }
+  ],
+  "material": "hephaestus_tools:redstone_alloy",
+  "helmet": {
+    "durability": 154,
+    "armor": 2.0,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "chestplate": {
+    "durability": 224,
+    "armor": 5.5,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "leggings": {
+    "durability": 210,
+    "armor": 4.5,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "boots": {
+    "durability": 182,
+    "armor": 2.0,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:cushioned"
+  }
+}

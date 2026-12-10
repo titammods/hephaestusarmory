@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "energizedpower"
+        },
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ftbic"
+        }
+      ]
+    }
+  ],
+  "material": "hephaestus_tools:advanced_alloy",
+  "helmet": {
+    "durability": 242,
+    "armor": 2.5,
+    "toughness": 1.4,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 352,
+    "armor": 7.5,
+    "toughness": 1.4,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 330,
+    "armor": 6.0,
+    "toughness": 1.4,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 286,
+    "armor": 2.5,
+    "toughness": 1.4,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "material": "hephaestus_tools:lumium",
+  "helmet": {
+    "durability": 297,
+    "armor": 3.0,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 14
+  },
+  "chestplate": {
+    "durability": 432,
+    "armor": 8.0,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 14
+  },
+  "leggings": {
+    "durability": 405,
+    "armor": 6.5,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 14
+  },
+  "boots": {
+    "durability": 351,
+    "armor": 2.5,
+    "toughness": 2.3,
+    "knockback_resistance": 0.03,
+    "enchantability": 14
+  }
+}

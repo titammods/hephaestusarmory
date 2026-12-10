@@ -1,6 +1,7 @@
 package com.titammods.hephaestus_armory.armor;
 
-import com.titammods.hephaestus_tools.materials.ArmorStats;
+import com.titammods.hephaestus_armory.material.ArmorMaterials;
+import com.titammods.hephaestus_armory.material.ArmorStats;
 import com.titammods.hephaestus_tools.materials.Material;
 import com.titammods.hephaestus_tools.materials.MaterialId;
 import com.titammods.hephaestus_tools.materials.MaterialManager;
@@ -17,11 +18,17 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorType;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
 public class ArmorPartItem extends ToolPartItem {
+
+    private static final int C_DURABILITY = 0x47CC47;
+    private static final int C_ARMOR = 0x8FB8E8;
+    private static final int C_TOUGHNESS = 0x6FD3C8;
+    private static final int C_KNOCKBACK = 0xC8A86F;
 
     private final ArmorType armorType;
 
@@ -36,8 +43,7 @@ public class ArmorPartItem extends ToolPartItem {
 
     public Optional<ArmorStats> getStats(MaterialId id) {
         if (id == null || id.isEmpty()) return Optional.empty();
-        Material material = MaterialManager.getInstance().getMaterial(id);
-        return material == null ? Optional.empty() : material.armorStats(armorType);
+        return ArmorMaterials.stats(id, armorType);
     }
 
     @Override
@@ -47,7 +53,19 @@ public class ArmorPartItem extends ToolPartItem {
 
     @Override
     public List<Component> materialStats(MaterialId id) {
-        return ToolTooltipBuilder.armorPartStats(id, armorType);
+        List<Component> out = new ArrayList<>();
+        getStats(id).ifPresent(st -> {
+            out.add(ToolTooltipBuilder.statLine("durability", ToolTooltipBuilder.num(st.durability()), C_DURABILITY));
+            out.add(ToolTooltipBuilder.statLine("armor", ToolTooltipBuilder.num(st.armor()), C_ARMOR));
+            if (st.toughness() > 0f) {
+                out.add(ToolTooltipBuilder.statLine("armor_toughness", ToolTooltipBuilder.num(st.toughness()), C_TOUGHNESS));
+            }
+            if (st.knockbackResistance() > 0f) {
+                out.add(ToolTooltipBuilder.statLine("knockback_resistance", ToolTooltipBuilder.num(st.knockbackResistance()), C_KNOCKBACK));
+            }
+            out.add(ToolTooltipBuilder.statLine("enchantability", ToolTooltipBuilder.num(st.enchantability()), 0xFFFFFF));
+        });
+        return out;
     }
 
     @Override

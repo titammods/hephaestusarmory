@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/energized_copper"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:energized_copper",
+  "helmet": {
+    "durability": 165,
+    "armor": 2.0,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:charged"
+  },
+  "chestplate": {
+    "durability": 240,
+    "armor": 6.0,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:charged"
+  },
+  "leggings": {
+    "durability": 225,
+    "armor": 5.0,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:charged"
+  },
+  "boots": {
+    "durability": 195,
+    "armor": 2.0,
+    "enchantability": 16,
+    "trait": "hephaestus_armory:charged"
+  }
+}

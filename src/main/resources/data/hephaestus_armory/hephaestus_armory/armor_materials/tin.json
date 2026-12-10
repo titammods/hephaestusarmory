@@ -1,0 +1,23 @@
+{
+  "material": "hephaestus_tools:tin",
+  "helmet": {
+    "durability": 143,
+    "armor": 2.0,
+    "enchantability": 12
+  },
+  "chestplate": {
+    "durability": 208,
+    "armor": 5.5,
+    "enchantability": 12
+  },
+  "leggings": {
+    "durability": 195,
+    "armor": 4.5,
+    "enchantability": 12
+  },
+  "boots": {
+    "durability": 169,
+    "armor": 2.0,
+    "enchantability": 12
+  }
+}

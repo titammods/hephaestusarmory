@@ -1,0 +1,31 @@
+{
+  "material": "hephaestus_tools:cobalt",
+  "helmet": {
+    "durability": 286,
+    "armor": 2.5,
+    "toughness": 1.6,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "chestplate": {
+    "durability": 416,
+    "armor": 7.5,
+    "toughness": 1.6,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "leggings": {
+    "durability": 390,
+    "armor": 6.0,
+    "toughness": 1.6,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "boots": {
+    "durability": 338,
+    "armor": 2.5,
+    "toughness": 1.6,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:cushioned"
+  }
+}

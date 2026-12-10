@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "replication"
+    }
+  ],
+  "material": "hephaestus_tools:replica",
+  "helmet": {
+    "durability": 352,
+    "armor": 3.0,
+    "toughness": 2.4,
+    "knockback_resistance": 0.04,
+    "enchantability": 19,
+    "trait": "hephaestus_armory:charged"
+  },
+  "chestplate": {
+    "durability": 512,
+    "armor": 8.0,
+    "toughness": 2.4,
+    "knockback_resistance": 0.04,
+    "enchantability": 19,
+    "trait": "hephaestus_armory:charged"
+  },
+  "leggings": {
+    "durability": 480,
+    "armor": 6.5,
+    "toughness": 2.4,
+    "knockback_resistance": 0.04,
+    "enchantability": 19,
+    "trait": "hephaestus_armory:charged"
+  },
+  "boots": {
+    "durability": 416,
+    "armor": 2.5,
+    "toughness": 2.4,
+    "knockback_resistance": 0.04,
+    "enchantability": 19,
+    "trait": "hephaestus_armory:charged"
+  }
+}

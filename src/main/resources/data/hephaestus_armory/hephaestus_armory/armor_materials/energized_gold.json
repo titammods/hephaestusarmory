@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/energized_gold"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:energized_gold",
+  "helmet": {
+    "durability": 132,
+    "armor": 2.0,
+    "enchantability": 24,
+    "trait": "hephaestus_armory:charged"
+  },
+  "chestplate": {
+    "durability": 192,
+    "armor": 5.5,
+    "enchantability": 24,
+    "trait": "hephaestus_armory:charged"
+  },
+  "leggings": {
+    "durability": 180,
+    "armor": 4.5,
+    "enchantability": 24,
+    "trait": "hephaestus_armory:charged"
+  },
+  "boots": {
+    "durability": 156,
+    "armor": 2.0,
+    "enchantability": 24,
+    "trait": "hephaestus_armory:charged"
+  }
+}

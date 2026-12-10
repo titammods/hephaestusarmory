@@ -1,0 +1,31 @@
+{
+  "material": "hephaestus_tools:enderium",
+  "helmet": {
+    "durability": 341,
+    "armor": 3.0,
+    "toughness": 3.2,
+    "knockback_resistance": 0.1,
+    "enchantability": 13
+  },
+  "chestplate": {
+    "durability": 496,
+    "armor": 8.5,
+    "toughness": 3.2,
+    "knockback_resistance": 0.1,
+    "enchantability": 13
+  },
+  "leggings": {
+    "durability": 465,
+    "armor": 7.0,
+    "toughness": 3.2,
+    "knockback_resistance": 0.1,
+    "enchantability": 13
+  },
+  "boots": {
+    "durability": 403,
+    "armor": 2.5,
+    "toughness": 3.2,
+    "knockback_resistance": 0.1,
+    "enchantability": 13
+  }
+}

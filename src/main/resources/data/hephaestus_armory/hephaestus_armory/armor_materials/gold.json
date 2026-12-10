@@ -1,0 +1,27 @@
+{
+  "material": "hephaestus_tools:gold",
+  "helmet": {
+    "durability": 99,
+    "armor": 1.5,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "chestplate": {
+    "durability": 144,
+    "armor": 4.5,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "leggings": {
+    "durability": 135,
+    "armor": 3.5,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "boots": {
+    "durability": 117,
+    "armor": 1.5,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:cushioned"
+  }
+}

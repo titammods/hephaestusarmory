@@ -1,6 +1,7 @@
 package com.titammods.hephaestus_armory.armor;
 
 import com.titammods.hephaestus_armory.HephaestusArmory;
+import com.titammods.hephaestus_armory.material.ArmorMaterials;
 import com.titammods.hephaestus_tools.api.ToolsExtension;
 import com.titammods.hephaestus_tools.materials.Material;
 import com.titammods.hephaestus_armory.registry.ArmoryItems;
@@ -85,7 +86,7 @@ public class ArmorIntegration implements ToolsExtension {
                 continue;
             }
             for (Material material : materials) {
-                if (material.armorStats(part.getArmorType()).isPresent()) out.accept(part.withMaterial(material.id()));
+                if (ArmorMaterials.stats(material.id(), part.getArmorType()).isPresent()) out.accept(part.withMaterial(material.id()));
             }
         }
         for (ModifiableArmorItem armor : armors()) {
@@ -94,7 +95,7 @@ public class ArmorIntegration implements ToolsExtension {
                 continue;
             }
             for (Material material : materials) {
-                if (material.armorStats(armor.getArmorType()).isPresent()) {
+                if (ArmorMaterials.stats(material.id(), armor.getArmorType()).isPresent()) {
                     out.accept(ToolBuildHandler.buildSingleMaterial(armor, material.id()));
                 }
             }

@@ -1,0 +1,27 @@
+{
+  "material": "hephaestus_tools:iron",
+  "helmet": {
+    "durability": 165,
+    "armor": 2.0,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:deflecting"
+  },
+  "chestplate": {
+    "durability": 240,
+    "armor": 6.0,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:deflecting"
+  },
+  "leggings": {
+    "durability": 225,
+    "armor": 5.0,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:deflecting"
+  },
+  "boots": {
+    "durability": 195,
+    "armor": 2.0,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:deflecting"
+  }
+}

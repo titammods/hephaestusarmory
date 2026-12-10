@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "material": "hephaestus_tools:certus_quartz",
+  "helmet": {
+    "durability": 198,
+    "armor": 2.0,
+    "toughness": 0.4,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:spiked"
+  },
+  "chestplate": {
+    "durability": 288,
+    "armor": 6.5,
+    "toughness": 0.4,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:spiked"
+  },
+  "leggings": {
+    "durability": 270,
+    "armor": 5.5,
+    "toughness": 0.4,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:spiked"
+  },
+  "boots": {
+    "durability": 234,
+    "armor": 2.0,
+    "toughness": 0.4,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:spiked"
+  }
+}

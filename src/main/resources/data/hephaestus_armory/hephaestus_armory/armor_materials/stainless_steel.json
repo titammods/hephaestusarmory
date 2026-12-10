@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/stainless_steel"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:stainless_steel",
+  "helmet": {
+    "durability": 297,
+    "armor": 2.5,
+    "toughness": 1.8,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "chestplate": {
+    "durability": 432,
+    "armor": 8.0,
+    "toughness": 1.8,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "leggings": {
+    "durability": 405,
+    "armor": 6.5,
+    "toughness": 1.8,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "boots": {
+    "durability": 351,
+    "armor": 2.5,
+    "toughness": 1.8,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:enduring"
+  }
+}

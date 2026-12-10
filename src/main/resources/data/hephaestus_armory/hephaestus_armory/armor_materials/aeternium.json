@@ -1,0 +1,69 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ftbarmory"
+    }
+  ],
+  "material": "hephaestus_tools:aeternium",
+  "helmet": {
+    "durability": 451,
+    "armor": 3.5,
+    "toughness": 4.0,
+    "knockback_resistance": 0.15,
+    "enchantability": 30,
+    "traits": [
+      {
+        "id": "hephaestus_armory:charged"
+      },
+      {
+        "id": "hephaestus_tools:unbreakable"
+      }
+    ]
+  },
+  "chestplate": {
+    "durability": 656,
+    "armor": 10.0,
+    "toughness": 4.0,
+    "knockback_resistance": 0.15,
+    "enchantability": 30,
+    "traits": [
+      {
+        "id": "hephaestus_armory:charged"
+      },
+      {
+        "id": "hephaestus_tools:unbreakable"
+      }
+    ]
+  },
+  "leggings": {
+    "durability": 615,
+    "armor": 8.5,
+    "toughness": 4.0,
+    "knockback_resistance": 0.15,
+    "enchantability": 30,
+    "traits": [
+      {
+        "id": "hephaestus_armory:charged"
+      },
+      {
+        "id": "hephaestus_tools:unbreakable"
+      }
+    ]
+  },
+  "boots": {
+    "durability": 533,
+    "armor": 3.5,
+    "toughness": 4.0,
+    "knockback_resistance": 0.15,
+    "enchantability": 30,
+    "traits": [
+      {
+        "id": "hephaestus_armory:charged"
+      },
+      {
+        "id": "hephaestus_tools:unbreakable"
+      }
+    ]
+  }
+}

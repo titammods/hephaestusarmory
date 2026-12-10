@@ -1,0 +1,27 @@
+{
+  "material": "hephaestus_tools:nickel",
+  "helmet": {
+    "durability": 198,
+    "armor": 2.5,
+    "toughness": 0.5,
+    "enchantability": 12
+  },
+  "chestplate": {
+    "durability": 288,
+    "armor": 6.5,
+    "toughness": 0.5,
+    "enchantability": 12
+  },
+  "leggings": {
+    "durability": 270,
+    "armor": 5.5,
+    "toughness": 0.5,
+    "enchantability": 12
+  },
+  "boots": {
+    "durability": 234,
+    "armor": 2.0,
+    "toughness": 0.5,
+    "enchantability": 12
+  }
+}
