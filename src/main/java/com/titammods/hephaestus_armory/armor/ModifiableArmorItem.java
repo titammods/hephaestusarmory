@@ -2,6 +2,8 @@ package com.titammods.hephaestus_armory.armor;
 
 import com.titammods.hephaestus_armory.material.ArmorMaterials;
 import com.titammods.hephaestus_tools.api.item.IModifiable;
+import com.titammods.hephaestus_tools.api.item.StatRow;
+import com.titammods.hephaestus_tools.tools.nbt.ToolPropertiesData;
 import com.titammods.hephaestus_armory.effect.WearReductionEffect;
 import com.titammods.hephaestus_tools.materials.Material;
 import com.titammods.hephaestus_tools.materials.MaterialId;
@@ -41,8 +43,13 @@ public class ModifiableArmorItem extends Item implements IModifiable {
     }
 
     @Override
-    public StatProfile statProfile() {
-        return StatProfile.ARMOR;
+    public List<StatRow> statRows(ItemStack stack, ToolPropertiesData properties) {
+        return ArmorStatDisplay.rows(properties);
+    }
+
+    @Override
+    public List<Component> tooltipStats(ItemStack stack, ToolPropertiesData properties, boolean detailed) {
+        return ArmorStatDisplay.tooltip(properties, detailed);
     }
 
     @Override

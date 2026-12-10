@@ -158,5 +158,20 @@
   "trait.hephaestus_armory.charged": "Carregado",
   "trait.hephaestus_armory.charged.desc": "Chance de dar choque em quem ataca corpo a corpo.",
   "trait.hephaestus_armory.hallowed": "Sagrado",
-  "trait.hephaestus_armory.hallowed.desc": "Reduz dano de mortos-vivos."
+  "trait.hephaestus_armory.hallowed.desc": "Reduz dano de mortos-vivos.",
+  "tool_stat.hephaestus_armory.armor": "Armadura: ",
+  "tool_stat.hephaestus_armory.armor_toughness": "Resistência da Armadura: ",
+  "tool_stat.hephaestus_armory.knockback_resistance": "Resistência a Repulsão: ",
+  "gui.hephaestus_armory.stats.armor": "Armadura",
+  "gui.hephaestus_armory.stats.armor_toughness": "Resistência",
+  "gui.hephaestus_armory.stats.knockback_resistance": "Res. a repulsão",
+  "gui.hephaestus_armory.stats.enchantability": "Encantabilidade",
+  "gui.hephaestus_armory.stats.stat_armor": "Armadura",
+  "gui.hephaestus_armory.stats.stat_toughness": "Resistência",
+  "gui.hephaestus_armory.stats.stat_knockback": "Resistência a repulsão",
+  "gui.hephaestus_armory.stats.stat_enchantability": "Encantabilidade",
+  "gui.hephaestus_armory.stats.help_armor": "Pontos de armadura que a peça dá enquanto vestida.",
+  "gui.hephaestus_armory.stats.help_toughness": "Reduz o dano extra de golpes fortes.",
+  "gui.hephaestus_armory.stats.help_knockback": "Chance de resistir a ser empurrado.",
+  "gui.hephaestus_armory.stats.help_enchantability": "Quão bons são os encantamentos da mesa de encantamento."
 }

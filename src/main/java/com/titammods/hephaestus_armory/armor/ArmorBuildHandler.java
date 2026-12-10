@@ -10,7 +10,6 @@ import com.titammods.hephaestus_tools.registry.ModComponents;
 import com.titammods.hephaestus_tools.tools.nbt.ToolConstructionData;
 import com.titammods.hephaestus_tools.tools.nbt.ToolConstructionData.ModifierEntry;
 import com.titammods.hephaestus_tools.tools.nbt.ToolPropertiesData;
-import com.titammods.hephaestus_tools.tools.stat.ToolStats;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -27,6 +26,10 @@ import java.util.List;
 import java.util.Map;
 
 public class ArmorBuildHandler {
+
+    public static final String ARMOR = "armor";
+    public static final String TOUGHNESS = "armor_toughness";
+    public static final String KNOCKBACK = "knockback_resistance";
 
     private ArmorBuildHandler() {}
 
@@ -67,9 +70,9 @@ public class ArmorBuildHandler {
         return ToolPropertiesData.builder()
                 .durability(Math.max(1, Math.round(durability / count * ArmorModifiers.durabilityMultiplier(modifiers))))
                 .enchantability(Math.max(1, Math.round(enchantability / count)))
-                .stat(ToolStats.ARMOR, Math.max(0f, armor / count + ArmorModifiers.bonusArmor(modifiers)))
-                .stat(ToolStats.ARMOR_TOUGHNESS, Math.max(0f, toughness / count + ArmorModifiers.bonusToughness(modifiers)))
-                .stat(ToolStats.KNOCKBACK_RESISTANCE, Math.max(0f, knockback / count + ArmorModifiers.bonusKnockback(modifiers)))
+                .stat(ARMOR, Math.max(0f, armor / count + ArmorModifiers.bonusArmor(modifiers)))
+                .stat(TOUGHNESS, Math.max(0f, toughness / count + ArmorModifiers.bonusToughness(modifiers)))
+                .stat(KNOCKBACK, Math.max(0f, knockback / count + ArmorModifiers.bonusKnockback(modifiers)))
                 .traits(traitIds)
                 .build();
     }
@@ -107,12 +110,12 @@ public class ArmorBuildHandler {
         float scale = broken ? 0f : 1f;
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder()
                 .add(Attributes.ARMOR,
-                        new AttributeModifier(id, scale * properties.getStat(ToolStats.ARMOR, 0f),
+                        new AttributeModifier(id, scale * properties.getStat(ARMOR, 0f),
                                 AttributeModifier.Operation.ADD_VALUE), group)
                 .add(Attributes.ARMOR_TOUGHNESS,
-                        new AttributeModifier(id, scale * properties.getStat(ToolStats.ARMOR_TOUGHNESS, 0f),
+                        new AttributeModifier(id, scale * properties.getStat(TOUGHNESS, 0f),
                                 AttributeModifier.Operation.ADD_VALUE), group);
-        float knockback = scale * properties.getStat(ToolStats.KNOCKBACK_RESISTANCE, 0f);
+        float knockback = scale * properties.getStat(KNOCKBACK, 0f);
         if (knockback > 0f) {
             builder.add(Attributes.KNOCKBACK_RESISTANCE,
                     new AttributeModifier(id, knockback, AttributeModifier.Operation.ADD_VALUE), group);

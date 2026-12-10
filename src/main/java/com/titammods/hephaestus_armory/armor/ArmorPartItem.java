@@ -25,11 +25,6 @@ import java.util.function.Consumer;
 
 public class ArmorPartItem extends ToolPartItem {
 
-    private static final int C_DURABILITY = 0x47CC47;
-    private static final int C_ARMOR = 0x8FB8E8;
-    private static final int C_TOUGHNESS = 0x6FD3C8;
-    private static final int C_KNOCKBACK = 0xC8A86F;
-
     private final ArmorType armorType;
 
     public ArmorPartItem(Properties props, ArmorType armorType) {
@@ -55,13 +50,11 @@ public class ArmorPartItem extends ToolPartItem {
     public List<Component> materialStats(MaterialId id) {
         List<Component> out = new ArrayList<>();
         getStats(id).ifPresent(st -> {
-            out.add(ToolTooltipBuilder.statLine("durability", ToolTooltipBuilder.num(st.durability()), C_DURABILITY));
-            out.add(ToolTooltipBuilder.statLine("armor", ToolTooltipBuilder.num(st.armor()), C_ARMOR));
-            if (st.toughness() > 0f) {
-                out.add(ToolTooltipBuilder.statLine("armor_toughness", ToolTooltipBuilder.num(st.toughness()), C_TOUGHNESS));
-            }
+            out.add(ToolTooltipBuilder.statLine("durability", ToolTooltipBuilder.num(st.durability()), ArmorStatDisplay.C_DURABILITY));
+            out.add(ArmorStatDisplay.line("armor", st.armor(), ArmorStatDisplay.C_ARMOR));
+            if (st.toughness() > 0f) out.add(ArmorStatDisplay.line("armor_toughness", st.toughness(), ArmorStatDisplay.C_TOUGHNESS));
             if (st.knockbackResistance() > 0f) {
-                out.add(ToolTooltipBuilder.statLine("knockback_resistance", ToolTooltipBuilder.num(st.knockbackResistance()), C_KNOCKBACK));
+                out.add(ArmorStatDisplay.line("knockback_resistance", st.knockbackResistance(), ArmorStatDisplay.C_KNOCKBACK));
             }
             out.add(ToolTooltipBuilder.statLine("enchantability", ToolTooltipBuilder.num(st.enchantability()), 0xFFFFFF));
         });

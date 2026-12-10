@@ -158,5 +158,20 @@
   "trait.hephaestus_armory.charged": "Charged",
   "trait.hephaestus_armory.charged.desc": "Chance to shock melee attackers.",
   "trait.hephaestus_armory.hallowed": "Hallowed",
-  "trait.hephaestus_armory.hallowed.desc": "Reduces damage from undead."
+  "trait.hephaestus_armory.hallowed.desc": "Reduces damage from undead.",
+  "tool_stat.hephaestus_armory.armor": "Armor: ",
+  "tool_stat.hephaestus_armory.armor_toughness": "Armor Toughness: ",
+  "tool_stat.hephaestus_armory.knockback_resistance": "Knockback Resistance: ",
+  "gui.hephaestus_armory.stats.armor": "Armor",
+  "gui.hephaestus_armory.stats.armor_toughness": "Toughness",
+  "gui.hephaestus_armory.stats.knockback_resistance": "Knockback res.",
+  "gui.hephaestus_armory.stats.enchantability": "Enchantability",
+  "gui.hephaestus_armory.stats.stat_armor": "Armor",
+  "gui.hephaestus_armory.stats.stat_toughness": "Toughness",
+  "gui.hephaestus_armory.stats.stat_knockback": "Knockback resistance",
+  "gui.hephaestus_armory.stats.stat_enchantability": "Enchantability",
+  "gui.hephaestus_armory.stats.help_armor": "Armor points this piece gives while worn.",
+  "gui.hephaestus_armory.stats.help_toughness": "Reduces the extra damage of strong hits.",
+  "gui.hephaestus_armory.stats.help_knockback": "Chance to resist being knocked back.",
+  "gui.hephaestus_armory.stats.help_enchantability": "How good the enchantments from the enchanting table are."
 }
