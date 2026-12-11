@@ -131,10 +131,11 @@ dependencies {
     } else {
         implementation "curse.maven:titam-library-1862541:${titamlib_curse_file}"
     }
-    implementation "com.titammods:hephaestus_tools:${hephaestus_tools_version}"
 
     compileOnly "mezz.jei:jei-26.1.2-neoforge-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-26.1.2-neoforge:${jei_version}"
+
+    implementation "curse.maven:hephaestus-tools-1725286:10198508"
 
     localRuntime "curse.maven:hephaestus-forge-1542467:9174210"
     localRuntime "curse.maven:athena-841890:7970442"
