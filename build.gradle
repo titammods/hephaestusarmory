@@ -2,7 +2,8 @@ plugins {
     id 'java-library'
     id 'eclipse'
     id 'idea'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.137'
 }
 
 version = mod_version
@@ -12,13 +13,12 @@ base {
     archivesName = mod_id + "-neoforge-" + minecraft_version
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 sourceSets {
     main {
         resources {
-            srcDir 'src/generated/client'
-            srcDir 'src/generated/server'
+            srcDir 'src/generated/resources'
         }
     }
 }
@@ -29,27 +29,23 @@ neoForge {
     runs {
         client {
             client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
-        clientData {
-            clientData()
-            programArguments.addAll '--mod', project.mod_id,
-                    '--output', file('src/generated/client/').getAbsolutePath(),
-                    '--existing', file('src/main/resources/').getAbsolutePath(),
-                    '--existing', file('src/generated/server/').getAbsolutePath()
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
-        serverData {
-            serverData()
-            programArguments.addAll '--mod', project.mod_id,
-                    '--output', file('src/generated/server/').getAbsolutePath(),
-                    '--existing', file('src/main/resources/').getAbsolutePath(),
-                    '--existing', file('src/generated/client/').getAbsolutePath()
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
     }
 
@@ -70,8 +66,10 @@ repositories {
         url = "https://maven.theillusivec4.top/"
     }
     maven {
-        name = "Jared's maven"
-        url = "https://maven.blamejared.com/"
+        url = "https://jitpack.io"
+        content {
+            includeGroup "com.github.rtyley"
+        }
     }
     maven {
         name = "Team Resourceful Maven"
@@ -91,90 +89,49 @@ repositories {
         name = "ModMaven"
         url = "https://modmaven.dev/"
     }
-    maven {
-        name = "RedlanceMinecraft"
-        url = "https://repo.redlance.org/public"
-        content {
-            includeGroupByRegex "com\\.zigythebird(\\..*)?"
-            includeGroupByRegex "org\\.redlance(\\..*)?"
-        }
-    }
-    mavenCentral()
 }
 
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
-}
-
-static int compareVersions(String a, String b) {
-    def pa = a.tokenize('.-+')
-    def pb = b.tokenize('.-+')
-    for (int i = 0; i < Math.max(pa.size(), pb.size()); i++) {
-        def x = i < pa.size() ? pa[i] : '0'
-        def y = i < pb.size() ? pb[i] : '0'
-        int c = (x.isInteger() && y.isInteger()) ? (x as Integer) <=> (y as Integer) : x <=> y
-        if (c != 0) return c
-    }
-    return 0
-}
-
-def titamlibLocalDir = new File(System.getProperty('user.home'), '.m2/repository/com/titammods/titamlib')
-def titamlibLocalVersion = (titamlibLocalDir.listFiles() ?: [] as File[])
-        .findAll { it.isDirectory() && new File(it, "titamlib-${it.name}.jar").exists() }
-        .collect { it.name }
-        .findAll { compareVersions(it, titamlib_version) >= 0 }
-        .max { a, b -> compareVersions(a, b) }
-
+def titamlibArtifact = "titamlib-${minecraft_version}"
+def titamlibLocalRepo = repositories.findByName("MavenLocal")?.url ?: new File(System.getProperty("user.home"), ".m2/repository").toURI()
+def titamlibLocal = new File(new File(titamlibLocalRepo), "com/titammods/${titamlibArtifact}/${titamlib_version}/${titamlibArtifact}-${titamlib_version}.jar").exists()
 dependencies {
-    if (titamlibLocalVersion != null) {
-        implementation "com.titammods:titamlib:${titamlibLocalVersion}"
+    if (titamlibLocal || !project.hasProperty("titamlib_curse_file")) {
+        implementation "com.titammods:${titamlibArtifact}:${titamlib_version}"
     } else {
-        implementation "curse.maven:titam-library-1862541:${titamlib_curse_file}"
+        implementation "curse.maven:titam-library-${titamlib_curse_project}:${titamlib_curse_file}"
     }
 
-    compileOnly "mezz.jei:jei-26.1.2-neoforge-api:${jei_version}"
-    runtimeOnly "mezz.jei:jei-26.1.2-neoforge:${jei_version}"
-
-    implementation "curse.maven:hephaestus-tools-1725286:10198508"
-
-    localRuntime "curse.maven:hephaestus-forge-1542467:9174210"
-    localRuntime "curse.maven:athena-841890:7970442"
-    localRuntime "curse.maven:jade-324717:9156414"
-
-    implementation "curse.maven:ftb-materials-1124942:9088226"
-    implementation "curse.maven:ftb-library-forge-404465:9008066"
-
-    implementation "curse.maven:curios-309927:8463519"
-    implementation "curse.maven:neovitae-1404763:9544255"
-    implementation "curse.maven:animus-229664:9544084"
-    implementation "curse.maven:geckolib-388172:8327201"
-    implementation "curse.maven:modonomicon-538392:9470588"
-
-    implementation("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}") {
-        exclude group: "com.google.code.gson", module: "gson"
-        exclude group: "io.netty"
-        exclude group: "org.slf4j"
-        exclude group: "it.unimi.dsi"
-        exclude group: "org.joml"
-        exclude group: "org.jetbrains", module: "annotations"
-    }
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
+    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    implementation("earth.terrarium.athena:athena-neoforge-1.21:${athena_version}")
+    implementation "curse.maven:jade-324717:8591319"
+    implementation("curse.maven:ato-405593:7825464")
+    runtimeOnly("curse.maven:mekanism-268560:7621971")
 }
 
 tasks.withType(ProcessResources).configureEach {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
     var replaceProperties = [
-            minecraft_version_range  : minecraft_version_range,
-            neoforge_version         : neoforge_version,
-            mod_id                   : mod_id,
-            mod_name                 : mod_name,
-            mod_version              : mod_version,
-            titamlib_version         : titamlib_version,
-            hephaestus_tools_version : hephaestus_tools_version
+            minecraft_version   : minecraft_version,
+            neoforge_version    : neoforge_version,
+            mod_id              : mod_id,
+            mod_version         : mod_version,
+            titamlib_version    : titamlib_version
     ]
     inputs.properties replaceProperties
 
     filesMatching(['META-INF/neoforge.mods.toml']) {
         expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('runData').configure {
+    doLast {
+        def cacheDir = file('src/generated/resources/.cache')
+        if (cacheDir.exists()) {
+            cacheDir.deleteDir()
+            println "[Hephaestus] Deleted generated .cache"
+        }
     }
 }
