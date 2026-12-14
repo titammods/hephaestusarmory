@@ -8,7 +8,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class PlateArmorModel {
 
@@ -25,7 +25,7 @@ public class PlateArmorModel {
     private PlateArmorModel() {}
 
     private static ModelLayerLocation layer(String name) {
-        return new ModelLayerLocation(Identifier.fromNamespaceAndPath(HephaestusArmory.MOD_ID, "plate_armor"), name);
+        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(HephaestusArmory.MOD_ID, "plate_armor"), name);
     }
 
     private static LayerDefinition build(CubeListBuilder head, CubeListBuilder body, CubeListBuilder rightArm,
@@ -34,7 +34,7 @@ public class PlateArmorModel {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition headPart = root.addOrReplaceChild("head", head, PartPose.ZERO);
-        headPart.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
+        root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
         root.addOrReplaceChild("body", body, PartPose.ZERO);
         PartDefinition rightArmPart = root.addOrReplaceChild("right_arm", rightArm, RIGHT_ARM);
         PartDefinition leftArmPart = root.addOrReplaceChild("left_arm", leftArm, LEFT_ARM);
