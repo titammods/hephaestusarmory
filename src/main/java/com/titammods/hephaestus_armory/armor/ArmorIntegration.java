@@ -11,7 +11,7 @@ import com.titammods.hephaestus_tools.tables.layout.ToolLayout;
 import com.titammods.hephaestus_tools.tables.layout.ToolLayouts;
 import com.titammods.hephaestus_tools.tools.helper.ToolBuildHandler;
 import com.titammods.hephaestus_tools.tools.modifier.ModifierEffect;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -74,8 +74,8 @@ public class ArmorIntegration implements ToolsExtension {
     }
 
     @Override
-    public void modifierEffects(BiConsumer<Identifier, ModifierEffect> out) {
-        for (Identifier modifier : ArmorModifiers.ALL) out.accept(modifier, (stats, level) -> {});
+    public void modifierEffects(BiConsumer<ResourceLocation, ModifierEffect> out) {
+        for (ResourceLocation modifier : ArmorModifiers.ALL) out.accept(modifier, (stats, level) -> {});
     }
 
     @Override

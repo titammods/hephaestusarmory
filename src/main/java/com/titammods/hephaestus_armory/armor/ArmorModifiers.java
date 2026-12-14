@@ -11,17 +11,17 @@ import com.titammods.hephaestus_tools.table.ToolRole;
 import com.titammods.hephaestus_tools.table.ToolUpgrade;
 import com.titammods.hephaestus_tools.tools.nbt.ToolConstructionData.ModifierEntry;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -32,27 +32,27 @@ public class ArmorModifiers {
 
     private static final String TOOLS_ID = "hephaestus_tools";
 
-    public static final Identifier PROTECTION = id("protection");
-    public static final Identifier FIRE_RESISTANCE = id("fire_resistance");
-    public static final Identifier BLAST_PROTECTION = id("blast_protection");
-    public static final Identifier PROJECTILE_PROTECTION = id("projectile_protection");
-    public static final Identifier THORNS = id("thorns");
-    public static final Identifier FORTIFIED = id("fortified");
-    public static final Identifier PLATED = id("plated");
-    public static final Identifier TOUGHENED = id("toughened");
-    public static final Identifier PADDED = id("padded");
-    public static final Identifier RESPIRATION = id("respiration");
-    public static final Identifier AQUA_AFFINITY = id("aqua_affinity");
-    public static final Identifier NIGHT_VISION = id("night_vision");
-    public static final Identifier VITALITY = id("vitality");
-    public static final Identifier SWIFT_SNEAK = id("swift_sneak");
-    public static final Identifier SWIFTNESS = id("swiftness");
-    public static final Identifier FEATHER_FALLING = id("feather_falling");
-    public static final Identifier DEPTH_STRIDER = id("depth_strider");
-    public static final Identifier LEAPING = id("leaping");
-    public static final Identifier STEP_ASSIST = id("step_assist");
+    public static final ResourceLocation PROTECTION = id("protection");
+    public static final ResourceLocation FIRE_RESISTANCE = id("fire_resistance");
+    public static final ResourceLocation BLAST_PROTECTION = id("blast_protection");
+    public static final ResourceLocation PROJECTILE_PROTECTION = id("projectile_protection");
+    public static final ResourceLocation THORNS = id("thorns");
+    public static final ResourceLocation FORTIFIED = id("fortified");
+    public static final ResourceLocation PLATED = id("plated");
+    public static final ResourceLocation TOUGHENED = id("toughened");
+    public static final ResourceLocation PADDED = id("padded");
+    public static final ResourceLocation RESPIRATION = id("respiration");
+    public static final ResourceLocation AQUA_AFFINITY = id("aqua_affinity");
+    public static final ResourceLocation NIGHT_VISION = id("night_vision");
+    public static final ResourceLocation VITALITY = id("vitality");
+    public static final ResourceLocation SWIFT_SNEAK = id("swift_sneak");
+    public static final ResourceLocation SWIFTNESS = id("swiftness");
+    public static final ResourceLocation FEATHER_FALLING = id("feather_falling");
+    public static final ResourceLocation DEPTH_STRIDER = id("depth_strider");
+    public static final ResourceLocation LEAPING = id("leaping");
+    public static final ResourceLocation STEP_ASSIST = id("step_assist");
 
-    public static final List<Identifier> ALL = List.of(
+    public static final List<ResourceLocation> ALL = List.of(
             PROTECTION, FIRE_RESISTANCE, BLAST_PROTECTION, PROJECTILE_PROTECTION, THORNS,
             FORTIFIED, PLATED, TOUGHENED, PADDED,
             RESPIRATION, AQUA_AFFINITY, NIGHT_VISION, VITALITY, SWIFT_SNEAK, SWIFTNESS,
@@ -63,8 +63,8 @@ public class ArmorModifiers {
 
     private ArmorModifiers() {}
 
-    private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(HephaestusArmory.MOD_ID, path);
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(HephaestusArmory.MOD_ID, path);
     }
 
     public static void addUpgrades(List<ToolUpgrade> registry) {
@@ -89,13 +89,13 @@ public class ArmorModifiers {
         registry.add(upgrade(STEP_ASSIST, ToolRole.BOOTS, 1, Items.SCAFFOLDING, 16));
     }
 
-    private static ToolUpgrade upgrade(Identifier id, ToolRole role, int maxLevel, Item cost, int baseCost) {
+    private static ToolUpgrade upgrade(ResourceLocation id, ToolRole role, int maxLevel, Item cost, int baseCost) {
         return new ToolUpgrade(id, "upgrade." + id.getNamespace() + "." + id.getPath(), EnumSet.of(role), maxLevel, cost, baseCost,
-                Identifier.fromNamespaceAndPath(TOOLS_ID,
+                ResourceLocation.fromNamespaceAndPath(TOOLS_ID,
                         "textures/gui/forge_table/modifier_icon/modifier_" + id.getPath() + ".png"));
     }
 
-    public static Set<ToolRole> rolesFor(ArmorType type) {
+    public static Set<ToolRole> rolesFor(ArmorItem.Type type) {
         return switch (type) {
             case HELMET -> EnumSet.of(ToolRole.ARMOR, ToolRole.HELMET);
             case CHESTPLATE -> EnumSet.of(ToolRole.ARMOR, ToolRole.CHESTPLATE);
@@ -105,7 +105,7 @@ public class ArmorModifiers {
         };
     }
 
-    public static int level(List<ModifierEntry> modifiers, Identifier id) {
+    public static int level(List<ModifierEntry> modifiers, ResourceLocation id) {
         for (ModifierEntry entry : modifiers) if (entry.id().equals(id)) return Math.max(0, entry.level());
         return 0;
     }
@@ -127,7 +127,7 @@ public class ArmorModifiers {
     }
 
     public static void addAttributes(ItemAttributeModifiers.Builder builder, List<ModifierEntry> modifiers,
-                                     ArmorType type, EquipmentSlotGroup group) {
+                                     ArmorItem.Type type, EquipmentSlotGroup group) {
         add(builder, modifiers, RESPIRATION, Attributes.OXYGEN_BONUS, 1f, AttributeModifier.Operation.ADD_VALUE, type, group);
         add(builder, modifiers, AQUA_AFFINITY, Attributes.SUBMERGED_MINING_SPEED, 4f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, type, group);
         add(builder, modifiers, VITALITY, Attributes.MAX_HEALTH, 2f, AttributeModifier.Operation.ADD_VALUE, type, group);
@@ -138,12 +138,12 @@ public class ArmorModifiers {
         add(builder, modifiers, STEP_ASSIST, Attributes.STEP_HEIGHT, 0.5f, AttributeModifier.Operation.ADD_VALUE, type, group);
     }
 
-    private static void add(ItemAttributeModifiers.Builder builder, List<ModifierEntry> modifiers, Identifier modifier,
+    private static void add(ItemAttributeModifiers.Builder builder, List<ModifierEntry> modifiers, ResourceLocation modifier,
                             Holder<Attribute> attribute, float perLevel, AttributeModifier.Operation operation,
-                            ArmorType type, EquipmentSlotGroup group) {
+                            ArmorItem.Type type, EquipmentSlotGroup group) {
         int level = level(modifiers, modifier);
         if (level <= 0) return;
-        Identifier id = id("armor_modifier." + modifier.getPath() + "." + type.getName());
+        ResourceLocation id = id("armor_modifier." + modifier.getPath() + "." + type.getName());
         builder.add(attribute, new AttributeModifier(id, perLevel * level, operation), group);
     }
 
@@ -159,7 +159,7 @@ public class ArmorModifiers {
         return out;
     }
 
-    private static void effect(List<ActiveEffect> out, List<ModifierEntry> modifiers, Identifier id,
+    private static void effect(List<ActiveEffect> out, List<ModifierEntry> modifiers, ResourceLocation id,
                                ToolEffect effect) {
         int level = level(modifiers, id);
         if (level > 0) out.add(new ActiveEffect(effect, level));

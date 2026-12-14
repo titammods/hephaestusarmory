@@ -35,8 +35,8 @@ public class ArmorTraitEvents {
 
     @SubscribeEvent
     public static void onDamageTaken(LivingDamageEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || event.getHealthDamage() <= 0) return;
-        ArmorMastery.awardXp(player, event.getHealthDamage());
+        if (!(event.getEntity() instanceof ServerPlayer player) || event.getNewDamage() <= 0) return;
+        ArmorMastery.awardXp(player, event.getNewDamage());
         ArmorMastery.afterDamage(player, event.getSource());
     }
 

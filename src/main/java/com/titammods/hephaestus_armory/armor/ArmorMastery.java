@@ -5,7 +5,7 @@ import com.titammods.hephaestus_tools.table.MasteryLevel;
 import com.titammods.hephaestus_tools.table.ToolXp;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -30,17 +30,17 @@ import java.util.List;
 
 public class ArmorMastery {
 
-    private static final Identifier STRIDE = id("armor_mastery.stride");
-    private static final Identifier ANCHOR = id("armor_mastery.anchor");
-    private static final Identifier WAVEWALKER = id("armor_mastery.wavewalker");
+    private static final ResourceLocation STRIDE = id("armor_mastery.stride");
+    private static final ResourceLocation ANCHOR = id("armor_mastery.anchor");
+    private static final ResourceLocation WAVEWALKER = id("armor_mastery.wavewalker");
     private static final String IRON_WILL_KEY = "hephaestus_armory_iron_will";
     private static final String SECOND_WIND_KEY = "hephaestus_armory_second_wind";
     private static final String RETALIATION_KEY = "hephaestus_armory_retaliation";
 
     private ArmorMastery() {}
 
-    private static Identifier id(String path) {
-        return Identifier.fromNamespaceAndPath(HephaestusArmory.MOD_ID, path);
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(HephaestusArmory.MOD_ID, path);
     }
 
     private static float byTier(int tier, float t1, float t2, float t3) {
@@ -82,7 +82,7 @@ public class ArmorMastery {
     public static float modifyOutgoingDamage(Player attacker, DamageSource source, float amount) {
         if (source.getDirectEntity() != attacker) return amount;
         CompoundTag data = attacker.getPersistentData();
-        long until = data.getLongOr(RETALIATION_KEY, 0L);
+        long until = data.getLong(RETALIATION_KEY);
         if (until <= 0 || attacker.level().getGameTime() > until) return amount;
         data.remove(RETALIATION_KEY);
         int retaliation = tier(attacker, EquipmentSlot.CHEST, "retaliation");
@@ -98,12 +98,12 @@ public class ArmorMastery {
         }
         float health = player.getHealth() / player.getMaxHealth();
         int ironWill = tier(player, EquipmentSlot.HEAD, "iron_will");
-        if (ironWill > 0 && health <= 0.30f && now >= data.getLongOr(IRON_WILL_KEY, 0L)) {
-            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, ironWill >= 2 ? 120 : 80, ironWill >= 3 ? 1 : 0));
+        if (ironWill > 0 && health <= 0.30f && now >= data.getLong(IRON_WILL_KEY)) {
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ironWill >= 2 ? 120 : 80, ironWill >= 3 ? 1 : 0));
             data.putLong(IRON_WILL_KEY, now + (long) byTier(ironWill, 1200, 900, 600));
         }
         int secondWind = tier(player, EquipmentSlot.CHEST, "second_wind");
-        if (secondWind > 0 && health <= 0.25f && now >= data.getLongOr(SECOND_WIND_KEY, 0L)) {
+        if (secondWind > 0 && health <= 0.25f && now >= data.getLong(SECOND_WIND_KEY)) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, (int) byTier(secondWind, 80, 120, 160), 1));
             data.putLong(SECOND_WIND_KEY, now + 1800);
         }
@@ -116,7 +116,7 @@ public class ArmorMastery {
         float damage = (distance - 3f) * byTier(stomp, 0.30f, 0.45f, 0.60f);
         DamageSource source = level.damageSources().mobAttack(player);
         for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(radius))) {
-            if (entity != player && entity.isAlive()) entity.hurtServer(level, source, damage);
+            if (entity != player && entity.isAlive()) entity.hurt(source, damage);
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.MACE_SMASH_GROUND, player.getSoundSource(), 0.8f, 1f);
     }
@@ -158,7 +158,7 @@ public class ArmorMastery {
         }
     }
 
-    private static void applyTransient(LivingEntity entity, Holder<Attribute> attribute, Identifier id, boolean active,
+    private static void applyTransient(LivingEntity entity, Holder<Attribute> attribute, ResourceLocation id, boolean active,
                                    float amount, AttributeModifier.Operation operation) {
         AttributeInstance instance = entity.getAttribute(attribute);
         if (instance == null) return;
