@@ -5,6 +5,8 @@ import com.titammods.hephaestus_armory.trait.BuiltInArmorTraits;
 import com.titammods.hephaestus_tools.datagen.PartCastingMeltingProvider;
 import com.titammods.hephaestus_tools.materials.trait.TraitDefinition;
 import com.titammods.titamlib.datagen.CodecProvider;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
@@ -21,19 +23,17 @@ public class ArmoryDataGenerators {
     private ArmoryDataGenerators() {}
 
     public static void register(IEventBus modBus) {
-        modBus.addListener(ArmoryDataGenerators::onClientData);
-        modBus.addListener(ArmoryDataGenerators::onServerData);
+        modBus.addListener(ArmoryDataGenerators::onGatherData);
     }
 
-    private static void onClientData(GatherDataEvent.Client event) {
-        event.createProvider(ArmoryItemModelProvider::new);
-    }
-
-    private static void onServerData(GatherDataEvent.Server event) {
-        event.createProvider(ArmoryRecipeProvider::new);
-        event.createProvider(output -> new CodecProvider<>(output, "Hephaestus Armory - Traits",
+    private static void onGatherData(GatherDataEvent event) {
+        DataGenerator gen = event.getGenerator();
+        PackOutput output = gen.getPackOutput();
+        boolean server = event.includeServer();
+        gen.addProvider(server, new ArmoryRecipeProvider(output));
+        gen.addProvider(server, new CodecProvider<>(output, "Hephaestus Armory - Traits",
                 "hephaestus_tools/traits", TraitDefinition.CODEC, BuiltInArmorTraits::definitions));
-        event.createProvider(output -> new PartCastingMeltingProvider(output, HephaestusArmory.MOD_ID,
+        gen.addProvider(server, new PartCastingMeltingProvider(output, HephaestusArmory.MOD_ID,
                 "Hephaestus Armory - Plating Casting & Melting", PLATINGS));
     }
 }
