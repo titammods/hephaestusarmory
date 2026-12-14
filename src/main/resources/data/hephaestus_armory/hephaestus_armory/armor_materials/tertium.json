@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gems/tertium"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:tertium",
+  "helmet": {
+    "durability": 231,
+    "armor": 2.5,
+    "toughness": 0.7,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 336,
+    "armor": 6.5,
+    "toughness": 0.7,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 315,
+    "armor": 5.5,
+    "toughness": 0.7,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 273,
+    "armor": 2.0,
+    "toughness": 0.7,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

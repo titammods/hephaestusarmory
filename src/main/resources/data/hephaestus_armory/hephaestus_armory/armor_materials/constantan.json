@@ -1,0 +1,31 @@
+{
+  "material": "hephaestus_tools:constantan",
+  "helmet": {
+    "durability": 264,
+    "armor": 2.5,
+    "toughness": 1.3,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:fireproof"
+  },
+  "chestplate": {
+    "durability": 384,
+    "armor": 7.5,
+    "toughness": 1.3,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:fireproof"
+  },
+  "leggings": {
+    "durability": 360,
+    "armor": 6.0,
+    "toughness": 1.3,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:fireproof"
+  },
+  "boots": {
+    "durability": 312,
+    "armor": 2.5,
+    "toughness": 1.3,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:fireproof"
+  }
+}

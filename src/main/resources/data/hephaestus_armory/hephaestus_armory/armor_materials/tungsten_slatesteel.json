@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tungsten_slatesteel"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:tungsten_slatesteel",
+  "helmet": {
+    "durability": 352,
+    "armor": 3.0,
+    "toughness": 2.7,
+    "knockback_resistance": 0.07,
+    "enchantability": 10,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 512,
+    "armor": 8.0,
+    "toughness": 2.7,
+    "knockback_resistance": 0.07,
+    "enchantability": 10,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 480,
+    "armor": 6.5,
+    "toughness": 2.7,
+    "knockback_resistance": 0.07,
+    "enchantability": 10,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 416,
+    "armor": 2.5,
+    "toughness": 2.7,
+    "knockback_resistance": 0.07,
+    "enchantability": 10,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

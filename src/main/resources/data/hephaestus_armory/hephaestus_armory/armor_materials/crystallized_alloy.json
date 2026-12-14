@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "energizedpower"
+    }
+  ],
+  "material": "hephaestus_tools:crystallized_alloy",
+  "helmet": {
+    "durability": 297,
+    "armor": 3.0,
+    "toughness": 2.0,
+    "enchantability": 16
+  },
+  "chestplate": {
+    "durability": 432,
+    "armor": 8.0,
+    "toughness": 2.0,
+    "enchantability": 16
+  },
+  "leggings": {
+    "durability": 405,
+    "armor": 6.5,
+    "toughness": 2.0,
+    "enchantability": 16
+  },
+  "boots": {
+    "durability": 351,
+    "armor": 2.5,
+    "toughness": 2.0,
+    "enchantability": 16
+  }
+}

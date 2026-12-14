@@ -1,0 +1,27 @@
+{
+  "material": "hephaestus_tools:lead",
+  "helmet": {
+    "durability": 154,
+    "armor": 2.0,
+    "enchantability": 15,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "chestplate": {
+    "durability": 224,
+    "armor": 6.0,
+    "enchantability": 15,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "leggings": {
+    "durability": 210,
+    "armor": 5.0,
+    "enchantability": 15,
+    "trait": "hephaestus_armory:bulwark"
+  },
+  "boots": {
+    "durability": 182,
+    "armor": 2.0,
+    "enchantability": 15,
+    "trait": "hephaestus_armory:bulwark"
+  }
+}

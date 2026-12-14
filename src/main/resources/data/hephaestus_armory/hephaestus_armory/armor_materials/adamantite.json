@@ -1,0 +1,69 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ftbarmory"
+    }
+  ],
+  "material": "hephaestus_tools:adamantite",
+  "helmet": {
+    "durability": 506,
+    "armor": 4.0,
+    "toughness": 4.5,
+    "knockback_resistance": 0.2,
+    "enchantability": 32,
+    "traits": [
+      {
+        "id": "hephaestus_armory:bulwark"
+      },
+      {
+        "id": "hephaestus_tools:unbreakable"
+      }
+    ]
+  },
+  "chestplate": {
+    "durability": 736,
+    "armor": 11.0,
+    "toughness": 4.5,
+    "knockback_resistance": 0.2,
+    "enchantability": 32,
+    "traits": [
+      {
+        "id": "hephaestus_armory:bulwark"
+      },
+      {
+        "id": "hephaestus_tools:unbreakable"
+      }
+    ]
+  },
+  "leggings": {
+    "durability": 690,
+    "armor": 9.0,
+    "toughness": 4.5,
+    "knockback_resistance": 0.2,
+    "enchantability": 32,
+    "traits": [
+      {
+        "id": "hephaestus_armory:bulwark"
+      },
+      {
+        "id": "hephaestus_tools:unbreakable"
+      }
+    ]
+  },
+  "boots": {
+    "durability": 598,
+    "armor": 3.5,
+    "toughness": 4.5,
+    "knockback_resistance": 0.2,
+    "enchantability": 32,
+    "traits": [
+      {
+        "id": "hephaestus_armory:bulwark"
+      },
+      {
+        "id": "hephaestus_tools:unbreakable"
+      }
+    ]
+  }
+}

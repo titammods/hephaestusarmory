@@ -1,0 +1,23 @@
+{
+  "material": "hephaestus_tools:brass",
+  "helmet": {
+    "durability": 165,
+    "armor": 2.0,
+    "enchantability": 13
+  },
+  "chestplate": {
+    "durability": 240,
+    "armor": 6.0,
+    "enchantability": 13
+  },
+  "leggings": {
+    "durability": 225,
+    "armor": 5.0,
+    "enchantability": 13
+  },
+  "boots": {
+    "durability": 195,
+    "armor": 2.0,
+    "enchantability": 13
+  }
+}

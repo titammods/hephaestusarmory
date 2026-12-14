@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enderio"
+    }
+  ],
+  "material": "hephaestus_tools:conductive_alloy",
+  "helmet": {
+    "durability": 154,
+    "armor": 2.0,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:charged"
+  },
+  "chestplate": {
+    "durability": 224,
+    "armor": 5.5,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:charged"
+  },
+  "leggings": {
+    "durability": 210,
+    "armor": 4.5,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:charged"
+  },
+  "boots": {
+    "durability": 182,
+    "armor": 2.0,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:charged"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/iesnium"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:iesnium",
+  "helmet": {
+    "durability": 275,
+    "armor": 2.5,
+    "toughness": 1.8,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "chestplate": {
+    "durability": 400,
+    "armor": 8.0,
+    "toughness": 1.8,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "leggings": {
+    "durability": 375,
+    "armor": 6.5,
+    "toughness": 1.8,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "boots": {
+    "durability": 325,
+    "armor": 2.5,
+    "toughness": 1.8,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  }
+}

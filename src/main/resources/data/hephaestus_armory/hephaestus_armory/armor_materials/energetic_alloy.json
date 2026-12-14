@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/energetic_alloy"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:energetic_alloy",
+  "helmet": {
+    "durability": 209,
+    "armor": 2.5,
+    "toughness": 0.6,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:charged"
+  },
+  "chestplate": {
+    "durability": 304,
+    "armor": 6.5,
+    "toughness": 0.6,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:charged"
+  },
+  "leggings": {
+    "durability": 285,
+    "armor": 5.5,
+    "toughness": 0.6,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:charged"
+  },
+  "boots": {
+    "durability": 247,
+    "armor": 2.0,
+    "toughness": 0.6,
+    "enchantability": 18,
+    "trait": "hephaestus_armory:charged"
+  }
+}

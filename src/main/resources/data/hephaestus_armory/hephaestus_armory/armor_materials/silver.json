@@ -1,0 +1,31 @@
+{
+  "material": "hephaestus_tools:silver",
+  "helmet": {
+    "durability": 176,
+    "armor": 2.0,
+    "toughness": 0.2,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:hallowed"
+  },
+  "chestplate": {
+    "durability": 256,
+    "armor": 6.0,
+    "toughness": 0.2,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:hallowed"
+  },
+  "leggings": {
+    "durability": 240,
+    "armor": 5.0,
+    "toughness": 0.2,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:hallowed"
+  },
+  "boots": {
+    "durability": 208,
+    "armor": 2.0,
+    "toughness": 0.2,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:hallowed"
+  }
+}

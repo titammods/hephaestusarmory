@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/titanium"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:titanium",
+  "helmet": {
+    "durability": 286,
+    "armor": 2.5,
+    "toughness": 1.7,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "chestplate": {
+    "durability": 416,
+    "armor": 7.5,
+    "toughness": 1.7,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "leggings": {
+    "durability": 390,
+    "armor": 6.5,
+    "toughness": 1.7,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "boots": {
+    "durability": 338,
+    "armor": 2.5,
+    "toughness": 1.7,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:cushioned"
+  }
+}

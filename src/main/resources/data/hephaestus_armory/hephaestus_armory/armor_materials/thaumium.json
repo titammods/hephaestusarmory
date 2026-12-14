@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/thaumium"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:thaumium",
+  "helmet": {
+    "durability": 242,
+    "armor": 2.5,
+    "toughness": 1.4,
+    "enchantability": 22
+  },
+  "chestplate": {
+    "durability": 352,
+    "armor": 7.5,
+    "toughness": 1.4,
+    "enchantability": 22
+  },
+  "leggings": {
+    "durability": 330,
+    "armor": 6.0,
+    "toughness": 1.4,
+    "enchantability": 22
+  },
+  "boots": {
+    "durability": 286,
+    "armor": 2.5,
+    "toughness": 1.4,
+    "enchantability": 22
+  }
+}

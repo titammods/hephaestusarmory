@@ -1,0 +1,31 @@
+{
+  "material": "hephaestus_tools:bronze",
+  "helmet": {
+    "durability": 275,
+    "armor": 2.5,
+    "toughness": 1.5,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "chestplate": {
+    "durability": 400,
+    "armor": 7.5,
+    "toughness": 1.5,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "leggings": {
+    "durability": 375,
+    "armor": 6.0,
+    "toughness": 1.5,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "boots": {
+    "durability": 325,
+    "armor": 2.5,
+    "toughness": 1.5,
+    "enchantability": 12,
+    "trait": "hephaestus_armory:enduring"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ftbmaterials"
+    }
+  ],
+  "material": "hephaestus_tools:dimensional_shard",
+  "helmet": {
+    "durability": 264,
+    "armor": 2.5,
+    "toughness": 1.5,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "chestplate": {
+    "durability": 384,
+    "armor": 7.5,
+    "toughness": 1.5,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "leggings": {
+    "durability": 360,
+    "armor": 6.0,
+    "toughness": 1.5,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "boots": {
+    "durability": 312,
+    "armor": 2.5,
+    "toughness": 1.5,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  }
+}

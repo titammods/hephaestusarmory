@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "iceandfire:dragonsteel_lightning_ingot"
+    }
+  ],
+  "material": "hephaestus_tools:dragonsteel_lightning",
+  "helmet": {
+    "durability": 473,
+    "armor": 3.0,
+    "toughness": 3.5,
+    "knockback_resistance": 0.1,
+    "enchantability": 10
+  },
+  "chestplate": {
+    "durability": 688,
+    "armor": 8.5,
+    "toughness": 3.5,
+    "knockback_resistance": 0.1,
+    "enchantability": 10
+  },
+  "leggings": {
+    "durability": 645,
+    "armor": 7.0,
+    "toughness": 3.5,
+    "knockback_resistance": 0.1,
+    "enchantability": 10
+  },
+  "boots": {
+    "durability": 559,
+    "armor": 3.0,
+    "toughness": 3.5,
+    "knockback_resistance": 0.1,
+    "enchantability": 10
+  }
+}

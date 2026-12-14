@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ],
+  "material": "hephaestus_tools:insanium",
+  "helmet": {
+    "durability": 451,
+    "armor": 3.0,
+    "toughness": 3.4,
+    "knockback_resistance": 0.1,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "chestplate": {
+    "durability": 656,
+    "armor": 8.5,
+    "toughness": 3.4,
+    "knockback_resistance": 0.1,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "leggings": {
+    "durability": 615,
+    "armor": 7.0,
+    "toughness": 3.4,
+    "knockback_resistance": 0.1,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:enduring"
+  },
+  "boots": {
+    "durability": 533,
+    "armor": 3.0,
+    "toughness": 3.4,
+    "knockback_resistance": 0.1,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:enduring"
+  }
+}

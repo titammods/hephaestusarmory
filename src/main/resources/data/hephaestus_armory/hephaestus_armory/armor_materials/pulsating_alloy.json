@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "enderio"
+    }
+  ],
+  "material": "hephaestus_tools:pulsating_alloy",
+  "helmet": {
+    "durability": 198,
+    "armor": 2.0,
+    "toughness": 0.3,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "chestplate": {
+    "durability": 288,
+    "armor": 6.5,
+    "toughness": 0.3,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "leggings": {
+    "durability": 270,
+    "armor": 5.0,
+    "toughness": 0.3,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  },
+  "boots": {
+    "durability": 234,
+    "armor": 2.0,
+    "toughness": 0.3,
+    "enchantability": 20,
+    "trait": "hephaestus_armory:cushioned"
+  }
+}

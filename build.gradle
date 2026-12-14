@@ -29,18 +29,11 @@ neoForge {
     runs {
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         data {
@@ -63,21 +56,8 @@ repositories {
         }
     }
     maven {
-        url = "https://maven.theillusivec4.top/"
-    }
-    maven {
-        url = "https://jitpack.io"
-        content {
-            includeGroup "com.github.rtyley"
-        }
-    }
-    maven {
         name = "Team Resourceful Maven"
         url = "https://maven.teamresourceful.com/repository/maven-public/"
-    }
-    maven {
-        name = "Modrinth"
-        url = "https://api.modrinth.com/maven"
     }
     maven {
         url = "https://cursemaven.com"
@@ -89,35 +69,98 @@ repositories {
         name = "ModMaven"
         url = "https://modmaven.dev/"
     }
+    maven {
+        name = "RedlanceMinecraft"
+        url = "https://repo.redlance.org/public"
+        content {
+            includeGroupByRegex "com\\.zigythebird(\\..*)?"
+        }
+    }
+    mavenCentral()
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+static int compareVersions(String a, String b) {
+    def pa = a.tokenize('.-+')
+    def pb = b.tokenize('.-+')
+    for (int i = 0; i < Math.max(pa.size(), pb.size()); i++) {
+        def x = i < pa.size() ? pa[i] : '0'
+        def y = i < pb.size() ? pb[i] : '0'
+        int c = (x.isInteger() && y.isInteger()) ? (x as Integer) <=> (y as Integer) : x <=> y
+        if (c != 0) return c
+    }
+    return 0
+}
+
+def localVersion = { String artifact, String minVersion ->
+    def dir = new File(System.getProperty('user.home'), ".m2/repository/com/titammods/${artifact}")
+    (dir.listFiles() ?: [] as File[])
+            .findAll { it.isDirectory() && new File(it, "${artifact}-${it.name}.jar").exists() }
+            .collect { it.name }
+            .findAll { compareVersions(it, minVersion) >= 0 }
+            .max { a, b -> compareVersions(a, b) }
 }
 
 def titamlibArtifact = "titamlib-${minecraft_version}"
-def titamlibLocalRepo = repositories.findByName("MavenLocal")?.url ?: new File(System.getProperty("user.home"), ".m2/repository").toURI()
-def titamlibLocal = new File(new File(titamlibLocalRepo), "com/titammods/${titamlibArtifact}/${titamlib_version}/${titamlibArtifact}-${titamlib_version}.jar").exists()
+def titamlibLocalVersion = localVersion(titamlibArtifact, titamlib_version)
+def toolsArtifact = "hephaestus_tools-${minecraft_version}"
+def toolsLocalVersion = localVersion(toolsArtifact, hephaestus_tools_version)
+
 dependencies {
-    if (titamlibLocal || !project.hasProperty("titamlib_curse_file")) {
-        implementation "com.titammods:${titamlibArtifact}:${titamlib_version}"
+    if (titamlibLocalVersion != null) {
+        implementation "com.titammods:${titamlibArtifact}:${titamlibLocalVersion}"
+    } else if (project.hasProperty('titamlib_curse_file')) {
+        implementation "curse.maven:titam-library-1862541:${titamlib_curse_file}"
     } else {
-        implementation "curse.maven:titam-library-${titamlib_curse_project}:${titamlib_curse_file}"
+        throw new GradleException("Titam Lib ${titamlib_version}+ (${titamlibArtifact}) not found in mavenLocal: run publishToMavenLocal in the Titam Lib 1.21.1 project")
+    }
+
+    if (toolsLocalVersion != null) {
+        implementation "com.titammods:${toolsArtifact}:${toolsLocalVersion}"
+    } else if (project.hasProperty('hephaestus_tools_curse_file')) {
+        implementation "curse.maven:hephaestus-tools-1725286:${hephaestus_tools_curse_file}"
+    } else {
+        throw new GradleException("Hephaestus Tools ${hephaestus_tools_version}+ (${toolsArtifact}) not found in mavenLocal: run publishToMavenLocal in the Hephaestus Tools 1.21.1 project")
     }
 
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
-    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
-    implementation("earth.terrarium.athena:athena-neoforge-1.21:${athena_version}")
-    implementation "curse.maven:jade-324717:8591319"
-    implementation("curse.maven:ato-405593:7825464")
-    runtimeOnly("curse.maven:mekanism-268560:7621971")
+    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    localRuntime("curse.maven:hephaestus-forge-1542467:${hephaestus_version}")
+    localRuntime("earth.terrarium.athena:athena-neoforge-1.21:${athena_version}")
+    localRuntime("com.zigythebird.playeranim:PlayerAnimationLibNeo:${pal_version}") {
+        exclude group: "com.google.code.gson", module: "gson"
+        exclude group: "io.netty"
+        exclude group: "org.slf4j"
+        exclude group: "it.unimi.dsi"
+    }
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = mod_id + "-" + minecraft_version
+            artifact tasks.named('jar')
+        }
+    }
+    repositories {
+        mavenLocal()
+    }
 }
 
 tasks.withType(ProcessResources).configureEach {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
     var replaceProperties = [
-            minecraft_version   : minecraft_version,
-            neoforge_version    : neoforge_version,
-            mod_id              : mod_id,
-            mod_version         : mod_version,
-            titamlib_version    : titamlib_version
+            minecraft_version_range  : minecraft_version_range,
+            neoforge_version         : neoforge_version,
+            mod_id                   : mod_id,
+            mod_name                 : mod_name,
+            mod_version              : mod_version,
+            titamlib_version         : titamlib_version,
+            hephaestus_tools_version : hephaestus_tools_version
     ]
     inputs.properties replaceProperties
 
@@ -131,7 +174,7 @@ tasks.named('runData').configure {
         def cacheDir = file('src/generated/resources/.cache')
         if (cacheDir.exists()) {
             cacheDir.deleteDir()
-            println "[Hephaestus] Deleted generated .cache"
+            println "[HephaestusArmory] Deleted generated .cache"
         }
     }
 }

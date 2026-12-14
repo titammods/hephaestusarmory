@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/energetic_silver"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:energetic_silver",
+  "helmet": {
+    "durability": 220,
+    "armor": 2.5,
+    "toughness": 0.7,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:hallowed"
+  },
+  "chestplate": {
+    "durability": 320,
+    "armor": 6.5,
+    "toughness": 0.7,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:hallowed"
+  },
+  "leggings": {
+    "durability": 300,
+    "armor": 5.5,
+    "toughness": 0.7,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:hallowed"
+  },
+  "boots": {
+    "durability": 260,
+    "armor": 2.0,
+    "toughness": 0.7,
+    "enchantability": 22,
+    "trait": "hephaestus_armory:hallowed"
+  }
+}

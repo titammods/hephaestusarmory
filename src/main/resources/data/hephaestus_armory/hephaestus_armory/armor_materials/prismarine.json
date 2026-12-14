@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:gems/prismarine"
+      }
+    }
+  ],
+  "material": "hephaestus_tools:prismarine",
+  "helmet": {
+    "durability": 176,
+    "armor": 2.0,
+    "toughness": 0.2,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:aquatic"
+  },
+  "chestplate": {
+    "durability": 256,
+    "armor": 6.0,
+    "toughness": 0.2,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:aquatic"
+  },
+  "leggings": {
+    "durability": 240,
+    "armor": 5.0,
+    "toughness": 0.2,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:aquatic"
+  },
+  "boots": {
+    "durability": 208,
+    "armor": 2.0,
+    "toughness": 0.2,
+    "enchantability": 14,
+    "trait": "hephaestus_armory:aquatic"
+  }
+}
