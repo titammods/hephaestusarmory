@@ -5,7 +5,9 @@ import com.titammods.hephaestus_tools.materials.MaterialId;
 import com.titammods.hephaestus_tools.materials.MaterialManager;
 import com.titammods.titamlib.data.SyncedJsonManager;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.neoforged.bus.api.IEventBus;
 
 import java.util.List;
@@ -31,6 +33,12 @@ public class ArmorMaterials {
         if (id == null || MaterialManager.getInstance().getMaterial(id) == null) return Optional.empty();
         ArmorMaterial material = DATA.get(id);
         return material == null ? Optional.empty() : material.stats(type);
+    }
+
+    public static Optional<ResourceKey<EquipmentAsset>> appearance(MaterialId id) {
+        if (id == null || MaterialManager.getInstance().getMaterial(id) == null) return Optional.empty();
+        ArmorMaterial material = DATA.get(id);
+        return material == null ? Optional.empty() : material.appearance();
     }
 
     public static Map<MaterialId, ArmorMaterial> all() {

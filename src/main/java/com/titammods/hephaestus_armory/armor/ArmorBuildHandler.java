@@ -12,6 +12,7 @@ import com.titammods.hephaestus_tools.tools.nbt.ToolConstructionData.ModifierEnt
 import com.titammods.hephaestus_tools.tools.nbt.ToolPropertiesData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -19,11 +20,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantable;
 import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.Equippable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class ArmorBuildHandler {
 
@@ -89,6 +94,19 @@ public class ArmorBuildHandler {
         stack.set(DataComponents.DAMAGE, damage);
         stack.set(DataComponents.ENCHANTABLE, new Enchantable(Math.max(1, properties.getEnchantability())));
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, attributes(properties, type, broken, construction.modifiers()));
+        Equippable equippable = equippable(stack, construction.materials());
+        if (equippable != null) stack.set(DataComponents.EQUIPPABLE, equippable);
+    }
+
+    // The main plating's material may give the piece its own look; otherwise it keeps the item's plate asset.
+    private static @Nullable Equippable equippable(ItemStack stack, List<MaterialId> materials) {
+        Equippable base = stack.getItem().components().get(DataComponents.EQUIPPABLE);
+        if (base == null || materials.isEmpty()) return base;
+        Optional<ResourceKey<EquipmentAsset>> appearance = ArmorMaterials.appearance(materials.get(0));
+        if (appearance.isEmpty()) return base;
+        return new Equippable(base.slot(), base.equipSound(), appearance, base.cameraOverlay(), base.allowedEntities(),
+                base.dispensable(), base.swappable(), base.damageOnHurt(), base.equipOnInteract(), base.canBeSheared(),
+                base.shearingSound());
     }
 
     public static void setDamage(ItemStack stack, ArmorType type, int damage) {
