@@ -1,0 +1,14 @@
+{
+  "values": {
+    "minecraft:protection":            { "max_level": 0 },
+    "minecraft:fire_protection":       { "max_level": 0 },
+    "minecraft:blast_protection":      { "max_level": 0 },
+    "minecraft:projectile_protection": { "max_level": 0 },
+    "minecraft:thorns":                { "max_level": 0 },
+    "minecraft:respiration":           { "max_level": 0 },
+    "minecraft:aqua_affinity":         { "max_level": 0 },
+    "minecraft:swift_sneak":           { "max_level": 0 },
+    "minecraft:feather_falling":       { "max_level": 0 },
+    "minecraft:depth_strider":         { "max_level": 0 }
+  }
+}
