@@ -2,17 +2,13 @@ package com.titammods.hephaestus_armory.armor;
 
 import com.titammods.hephaestus_armory.HephaestusArmory;
 import com.titammods.hephaestus_tools.effect.ActiveEffect;
-import com.titammods.hephaestus_tools.effect.LevelValue;
 import com.titammods.hephaestus_tools.effect.ToolEffect;
-import com.titammods.hephaestus_armory.effect.DamageReductionEffect;
-import com.titammods.hephaestus_armory.effect.ReflectDamageEffect;
 import com.titammods.hephaestus_armory.effect.WornEffect;
 import com.titammods.hephaestus_tools.table.ToolRole;
 import com.titammods.hephaestus_tools.table.ToolUpgrade;
 import com.titammods.hephaestus_tools.tools.nbt.ToolConstructionData.ModifierEntry;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -128,12 +124,8 @@ public class ArmorModifiers {
 
     public static void addAttributes(ItemAttributeModifiers.Builder builder, List<ModifierEntry> modifiers,
                                      ArmorType type, EquipmentSlotGroup group) {
-        add(builder, modifiers, RESPIRATION, Attributes.OXYGEN_BONUS, 1f, AttributeModifier.Operation.ADD_VALUE, type, group);
-        add(builder, modifiers, AQUA_AFFINITY, Attributes.SUBMERGED_MINING_SPEED, 4f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, type, group);
         add(builder, modifiers, VITALITY, Attributes.MAX_HEALTH, 2f, AttributeModifier.Operation.ADD_VALUE, type, group);
-        add(builder, modifiers, SWIFT_SNEAK, Attributes.SNEAKING_SPEED, 0.15f, AttributeModifier.Operation.ADD_VALUE, type, group);
         add(builder, modifiers, SWIFTNESS, Attributes.MOVEMENT_SPEED, 0.05f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, type, group);
-        add(builder, modifiers, DEPTH_STRIDER, Attributes.WATER_MOVEMENT_EFFICIENCY, 0.33f, AttributeModifier.Operation.ADD_VALUE, type, group);
         add(builder, modifiers, LEAPING, Attributes.JUMP_STRENGTH, 0.08f, AttributeModifier.Operation.ADD_VALUE, type, group);
         add(builder, modifiers, STEP_ASSIST, Attributes.STEP_HEIGHT, 0.5f, AttributeModifier.Operation.ADD_VALUE, type, group);
     }
@@ -149,12 +141,6 @@ public class ArmorModifiers {
 
     public static List<ActiveEffect> effects(List<ModifierEntry> modifiers) {
         List<ActiveEffect> out = new ArrayList<>();
-        effect(out, modifiers, PROTECTION, new DamageReductionEffect(perLevel(0.03f, 4)));
-        effect(out, modifiers, FIRE_RESISTANCE, new DamageReductionEffect(perLevel(0.08f, 4), DamageTypeTags.IS_FIRE));
-        effect(out, modifiers, BLAST_PROTECTION, new DamageReductionEffect(perLevel(0.08f, 4), DamageTypeTags.IS_EXPLOSION));
-        effect(out, modifiers, PROJECTILE_PROTECTION, new DamageReductionEffect(perLevel(0.08f, 4), DamageTypeTags.IS_PROJECTILE));
-        effect(out, modifiers, FEATHER_FALLING, new DamageReductionEffect(perLevel(0.12f, 4), DamageTypeTags.IS_FALL));
-        effect(out, modifiers, THORNS, new ReflectDamageEffect(perLevel(0.15f, 3), perLevel(1f, 3)));
         effect(out, modifiers, NIGHT_VISION, new WornEffect(MobEffects.NIGHT_VISION, 0));
         return out;
     }
@@ -163,11 +149,5 @@ public class ArmorModifiers {
                                ToolEffect effect) {
         int level = level(modifiers, id);
         if (level > 0) out.add(new ActiveEffect(effect, level));
-    }
-
-    private static LevelValue perLevel(float step, int levels) {
-        List<Float> values = new ArrayList<>();
-        for (int i = 1; i <= levels; i++) values.add(step * i);
-        return new LevelValue(values);
     }
 }

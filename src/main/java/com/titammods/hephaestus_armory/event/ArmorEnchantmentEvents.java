@@ -1,9 +1,12 @@
 package com.titammods.hephaestus_armory.event;
 
 import com.titammods.hephaestus_armory.HephaestusArmory;
+import com.titammods.hephaestus_armory.armor.ArmorEnchantments;
 import com.titammods.hephaestus_armory.armor.ModifiableArmorItem;
 import com.titammods.hephaestus_tools.tools.helper.ToolEnchantments;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.EventPriority;
@@ -25,6 +28,13 @@ public class ArmorEnchantmentEvents {
             int level = enchantments.getLevel(enchantment);
             int limited = ToolEnchantments.limit(enchantment, level);
             if (limited < level) enchantments.set(enchantment, limited);
+        }
+        if (event.getStack() instanceof ItemStack stack) {
+            for (ResourceKey<Enchantment> upgraded : ArmorEnchantments.UPGRADES.keySet()) {
+                if (!event.isTargetting(upgraded)) continue;
+                int granted = ArmorEnchantments.granted(stack, upgraded);
+                event.getHolder(upgraded).ifPresent(holder -> enchantments.set(holder, granted));
+            }
         }
     }
 }
