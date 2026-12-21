@@ -18,6 +18,8 @@ public class ArmoryEffects {
     public static final Supplier<MapCodec<ReflectDamageEffect>> REFLECT_DAMAGE = EFFECTS.register("reflect_damage", () -> ReflectDamageEffect.CODEC);
     public static final Supplier<MapCodec<WornEffect>> WORN_EFFECT = EFFECTS.register("worn_effect", () -> WornEffect.CODEC);
     public static final Supplier<MapCodec<WearReductionEffect>> WEAR_REDUCTION = EFFECTS.register("wear_reduction", () -> WearReductionEffect.CODEC);
+    public static final Supplier<MapCodec<PiglinNeutralEffect>> PIGLIN_NEUTRAL = EFFECTS.register("piglin_neutral", () -> PiglinNeutralEffect.CODEC);
+    public static final Supplier<MapCodec<PowderSnowWalkerEffect>> POWDER_SNOW_WALKER = EFFECTS.register("powder_snow_walker", () -> PowderSnowWalkerEffect.CODEC);
 
     private ArmoryEffects() {}
 

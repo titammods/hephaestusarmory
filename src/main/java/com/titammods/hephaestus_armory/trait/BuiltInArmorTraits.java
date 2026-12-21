@@ -2,6 +2,8 @@ package com.titammods.hephaestus_armory.trait;
 
 import com.titammods.hephaestus_armory.HephaestusArmory;
 import com.titammods.hephaestus_armory.effect.DamageReductionEffect;
+import com.titammods.hephaestus_armory.effect.PiglinNeutralEffect;
+import com.titammods.hephaestus_armory.effect.PowderSnowWalkerEffect;
 import com.titammods.hephaestus_armory.effect.ReflectDamageEffect;
 import com.titammods.hephaestus_armory.effect.WearReductionEffect;
 import com.titammods.hephaestus_armory.effect.WornEffect;
@@ -34,6 +36,8 @@ public class BuiltInArmorTraits {
         add(out, "enduring", 2, new WearReductionEffect(levels(0.15f, 0.25f)));
         add(out, "charged", 2, new ReflectDamageEffect(levels(0.10f, 0.18f), levels(1.5f, 2.5f)));
         add(out, "hallowed", 2, DamageReductionEffect.fromAttackers(levels(0.10f, 0.18f), EntityTypeTags.UNDEAD));
+        add(out, "gilded", 1, PiglinNeutralEffect.INSTANCE);
+        add(out, "snow_walker", 1, PowderSnowWalkerEffect.INSTANCE);
         return out;
     }
 
