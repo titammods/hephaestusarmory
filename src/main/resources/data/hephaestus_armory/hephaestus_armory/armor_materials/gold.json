@@ -4,24 +4,52 @@
     "durability": 99,
     "armor": 1.5,
     "enchantability": 22,
-    "trait": "hephaestus_armory:cushioned"
+    "traits": [
+      {
+        "id": "hephaestus_armory:cushioned"
+      },
+      {
+        "id": "hephaestus_armory:gilded"
+      }
+    ]
   },
   "chestplate": {
     "durability": 144,
     "armor": 4.5,
     "enchantability": 22,
-    "trait": "hephaestus_armory:cushioned"
+    "traits": [
+      {
+        "id": "hephaestus_armory:cushioned"
+      },
+      {
+        "id": "hephaestus_armory:gilded"
+      }
+    ]
   },
   "leggings": {
     "durability": 135,
     "armor": 3.5,
     "enchantability": 22,
-    "trait": "hephaestus_armory:cushioned"
+    "traits": [
+      {
+        "id": "hephaestus_armory:cushioned"
+      },
+      {
+        "id": "hephaestus_armory:gilded"
+      }
+    ]
   },
   "boots": {
     "durability": 117,
     "armor": 1.5,
     "enchantability": 22,
-    "trait": "hephaestus_armory:cushioned"
+    "traits": [
+      {
+        "id": "hephaestus_armory:cushioned"
+      },
+      {
+        "id": "hephaestus_armory:gilded"
+      }
+    ]
   }
 }

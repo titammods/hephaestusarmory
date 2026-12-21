@@ -4,6 +4,8 @@ import com.titammods.hephaestus_armory.material.ArmorMaterials;
 import com.titammods.hephaestus_tools.api.item.IModifiable;
 import com.titammods.hephaestus_tools.api.item.StatRow;
 import com.titammods.hephaestus_tools.tools.nbt.ToolPropertiesData;
+import com.titammods.hephaestus_armory.effect.PiglinNeutralEffect;
+import com.titammods.hephaestus_armory.effect.PowderSnowWalkerEffect;
 import com.titammods.hephaestus_armory.effect.WearReductionEffect;
 import com.titammods.hephaestus_tools.materials.Material;
 import com.titammods.hephaestus_tools.materials.MaterialId;
@@ -11,6 +13,7 @@ import com.titammods.hephaestus_tools.materials.MaterialManager;
 import com.titammods.hephaestus_tools.tools.nbt.ToolConstructionData;
 import com.titammods.hephaestus_tools.effect.types.IndestructibleEffect;
 import com.titammods.hephaestus_tools.effect.ActiveEffect;
+import com.titammods.hephaestus_tools.effect.ToolEffect;
 import com.titammods.hephaestus_tools.table.ToolXp;
 import com.titammods.hephaestus_tools.materials.trait.ToolTraits.TraitInstance;
 import com.titammods.hephaestus_tools.tools.helper.ToolTooltipBuilder;
@@ -27,6 +30,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import org.jetbrains.annotations.Nullable;
 
 public class ModifiableArmorItem extends Item implements IModifiable {
@@ -78,6 +82,24 @@ public class ModifiableArmorItem extends Item implements IModifiable {
         for (MaterialId id : ToolStack.getMaterials(tool)) {
             Material material = MaterialManager.getInstance().getMaterial(id);
             if (material != null && material.ingredient().test(stack)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean makesPiglinsNeutral(ItemStack stack, LivingEntity wearer) {
+        return hasEffect(stack, effect -> effect instanceof PiglinNeutralEffect);
+    }
+
+    @Override
+    public boolean canWalkOnPowderedSnow(ItemStack stack, LivingEntity wearer) {
+        return hasEffect(stack, effect -> effect instanceof PowderSnowWalkerEffect);
+    }
+
+    private static boolean hasEffect(ItemStack stack, Predicate<ToolEffect> test) {
+        if (!ArmorEffects.isActive(stack)) return false;
+        for (ActiveEffect active : ArmorEffects.collect(stack)) {
+            if (test.test(active.effect())) return true;
         }
         return false;
     }
