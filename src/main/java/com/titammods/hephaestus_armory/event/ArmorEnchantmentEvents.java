@@ -13,7 +13,6 @@ import net.neoforged.neoforge.event.enchanting.GetEnchantmentLevelEvent;
 
 import java.util.List;
 
-// Plate armour follows Tools' enchantment limits, the same way Tools' own tools do.
 @EventBusSubscriber(modid = HephaestusArmory.MOD_ID)
 public class ArmorEnchantmentEvents {
 
