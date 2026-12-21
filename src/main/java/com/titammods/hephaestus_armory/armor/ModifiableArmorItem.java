@@ -22,7 +22,10 @@ import com.titammods.titamlib.tooltip.KeyedTooltip;
 import com.titammods.hephaestus_tools.tools.nbt.ToolStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -32,9 +35,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.equipment.ArmorType;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import org.jetbrains.annotations.Nullable;
@@ -191,9 +197,22 @@ public class ModifiableArmorItem extends Item implements IModifiable {
                     .withStyle(ChatFormatting.DARK_AQUA));
         }
 
+        Map<Identifier, Integer> bonus = enchantmentBonus(stack, context.registries());
         KeyedTooltip.select(flag,
-                () -> KeyedTooltip.join(ToolTooltipBuilder.stats(stack, true), ToolTooltipBuilder.modifiers(stack, true)),
+                () -> KeyedTooltip.join(ToolTooltipBuilder.stats(stack, true, bonus), ToolTooltipBuilder.modifiers(stack, true, bonus)),
                 () -> ToolTooltipBuilder.components(stack, this),
-                () -> ToolTooltipBuilder.defaultInfo(stack)).forEach(tooltip);
+                () -> ToolTooltipBuilder.defaultInfo(stack, bonus)).forEach(tooltip);
+    }
+
+    private static Map<Identifier, Integer> enchantmentBonus(ItemStack stack, HolderLookup.@Nullable Provider registries) {
+        Map<Identifier, Integer> bonus = new HashMap<>();
+        if (registries == null) return bonus;
+        HolderLookup.RegistryLookup<Enchantment> lookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        ItemEnchantments levels = stack.getAllEnchantments(lookup);
+        ArmorEnchantments.UPGRADES.forEach((enchantment, upgrade) -> lookup.get(enchantment).ifPresent(holder -> {
+            int extra = levels.getLevel(holder) - ArmorEnchantments.granted(stack, enchantment);
+            if (extra != 0) bonus.put(upgrade, extra);
+        }));
+        return bonus;
     }
 }
